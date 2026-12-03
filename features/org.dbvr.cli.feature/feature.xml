@@ -20,7 +20,5 @@
 
     <plugin id="org.dbvr.cli" version="0.0.0" />
     <plugin id="org.dbvr.cli.sql" version="0.0.0" />
-    <plugin id="org.jkiss.dbeaver.data.office" version="0.0.0"/>
-    <plugin id="org.jkiss.bundle.fastexcel" version="0.0.0"/>
 
 </feature>
