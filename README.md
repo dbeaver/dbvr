@@ -1,6 +1,7 @@
 # dbvr Community, CLI from DBeaver
 
 [![Build](https://github.com/dbeaver/dbvr/actions/workflows/push-pr-devel.yml/badge.svg?branch=devel)](https://github.com/dbeaver/dbvr/actions/workflows/push-pr-devel.yml)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/919665b55d144f3184b254bc18659244)](https://app.codacy.com/gh/dbeaver/dbvr/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 dbvr Community, a universal CLI for database querying, is a command-line interface for working with databases.
