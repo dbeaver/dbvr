@@ -6,7 +6,7 @@ Bundle-SymbolicName: org.dbvr.cli.sql;singleton:=true
 Bundle-Version: 1.0.26.qualifier
 Bundle-Release-Date: 20261221
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-21
+Bundle-RequiredExecutionEnvironment: JavaSE-25
 Export-Package: org.dbvr.cli.sql
 Require-Bundle: org.jkiss.dbeaver.data.transfer,
  org.dbvr.cli;visibility:=reexport

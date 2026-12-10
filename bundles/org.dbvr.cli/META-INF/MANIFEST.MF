@@ -7,7 +7,7 @@ Bundle-Version: 1.0.26.qualifier
 Bundle-Release-Date: 20261221
 Bundle-ActivationPolicy: lazy
 Bundle-Activator: org.dbvr.cli.app.CLIActivator
-Bundle-RequiredExecutionEnvironment: JavaSE-21
+Bundle-RequiredExecutionEnvironment: JavaSE-25
 Require-Bundle: org.jkiss.dbeaver.model.cli;visibility:=reexport,
  org.jkiss.dbeaver.registry;visibility:=reexport
 Export-Package: org.dbvr.cli.app,
