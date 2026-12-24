@@ -29,7 +29,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.nio.file.Path;
 import java.util.UUID;
 
 public class SQLCommandTest extends DBVRTest {
@@ -55,6 +57,14 @@ public class SQLCommandTest extends DBVRTest {
 
     @Test
     public void testDefaultSchema() throws Exception {
+        assertDefaultSchema("--datasource=" + dataSource.getName());
+    }
+
+    @Test
+    public void testFileDatabaseWithoutPrompt(@NotNull @TempDir Path directory) throws Exception {
+        dataSource.getConnectionConfiguration().setUrl(
+            "jdbc:h2:file:" + directory.resolve("test") + ";INIT=CREATE SCHEMA IF NOT EXISTS " + TEST_SCHEMA
+        );
         assertDefaultSchema("--datasource=" + dataSource.getName());
     }
 
