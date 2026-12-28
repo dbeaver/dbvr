@@ -23,6 +23,11 @@ import org.jkiss.dbeaver.runtime.ui.UIServiceConnectionInit;
 
 public class CLIServiceConnectionInit implements UIServiceConnectionInit {
     @Override
+    public boolean confirmDatabaseFile(@NotNull DBPDataSourceContainer container, @NotNull String database) {
+        return true;
+    }
+
+    @Override
     public boolean confirmInitScript(@NotNull DBPDataSourceContainer container, @Nullable String url, @NotNull String script) {
         return true;
     }
