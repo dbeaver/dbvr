@@ -11,14 +11,4 @@
     </parent>
     <artifactId>product</artifactId>
     <packaging>pom</packaging>
-
-    <profiles>
-        <profile>
-            <id>product-dbvr-ce</id>
-            <modules>
-                <module>community</module>
-            </modules>
-        </profile>
-    </profiles>
-
 </project>
