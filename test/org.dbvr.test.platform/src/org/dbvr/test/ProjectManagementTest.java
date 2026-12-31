@@ -18,8 +18,10 @@ package org.dbvr.test;
 
 import org.jkiss.dbeaver.Log;
 import org.jkiss.dbeaver.model.app.DBPProject;
+import org.jkiss.dbeaver.model.app.DBPWorkspace;
 import org.jkiss.dbeaver.model.cli.CLIProcessResult;
 import org.jkiss.dbeaver.model.impl.app.BaseProjectImpl;
+import org.jkiss.dbeaver.model.impl.app.BaseWorkspaceImpl;
 import org.jkiss.dbeaver.runtime.DBWorkbench;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -198,6 +200,56 @@ public class ProjectManagementTest extends DBVRTest {
             }
         }
 
+    }
+
+    @Test
+    public void testRenameDefaultProject() throws Exception {
+        DBPWorkspace workspace = DBWorkbench.getPlatform().getWorkspace();
+        DBPProject originalActive = workspace.getActiveProject();
+        var cmd = DBVRTestSuite.getApplication().createCommandLine();
+
+        try {
+            String name = "test_prj_" + UUID.randomUUID();
+            DBPProject project = workspace.createProject(name, "Default rename test");
+            projectsToDelete.add(project);
+
+            String[] defaultArgs = {
+                "project", "default", project.getId()
+            };
+            cmd.executeCommandLineCommands(null, false, false, defaultArgs);
+
+            String newName = name + "_renamed";
+            String[] renameArgs = {
+                "project", "rename", project.getId(), newName
+            };
+            cmd.executeCommandLineCommands(null, false, false, renameArgs);
+
+            DBPProject renamedProject = workspace.getProject(newName);
+            Assertions.assertNotNull(renamedProject);
+            if (renamedProject != project) {
+                projectsToDelete.add(renamedProject);
+            }
+            if (workspace instanceof BaseWorkspaceImpl baseWorkspace) {
+                Assertions.assertEquals(newName, baseWorkspace.getActiveProjectName());
+            }
+
+            String[] listArgs = {
+                "project", "list"
+            };
+            CLIProcessResult listResult = cmd.executeCommandLineCommands(null, false, false, listArgs);
+            String listOutput = String.join("\n", listResult.getOutput());
+            boolean renamedMarkedDefault = listOutput.lines()
+                .anyMatch(line -> line.contains(newName) && line.contains("yes"));
+            Assertions.assertTrue(
+                renamedMarkedDefault,
+                "Renamed default project should remain marked as default in list output: " + listOutput
+            );
+        } finally {
+            if (originalActive != null) {
+                String[] restoreArgs = { "project", "default", originalActive.getId() };
+                cmd.executeCommandLineCommands(null, false, false, restoreArgs);
+            }
+        }
     }
 
     @Test

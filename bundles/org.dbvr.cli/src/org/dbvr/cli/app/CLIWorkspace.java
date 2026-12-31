@@ -130,6 +130,10 @@ public class CLIWorkspace extends BaseWorkspaceImpl {
 
             // Update .project file content
             BaseProjectImpl.updateProjectFile(newPath, newName);
+
+            if (project.equals(activeProject)) {
+                setActiveProjectName(newName);
+            }
         } catch (IOException e) {
             throw new DBException("Error renaming project directory", e);
         }
